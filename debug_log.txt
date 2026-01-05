@@ -1,0 +1,25 @@
+[2026-01-04T18:48:17.113Z] User: cb9b662a-fc32-4c82-8a03-e214fd94a816
+Clients Found: undefined
+Error: {"code":"42P17","details":null,"hint":null,"message":"infinite recursion detected in policy for relation \"profiles\""}
+First 5 Clients: undefined
+----------------------------------------
+[2026-01-04T18:48:17.170Z] User: cb9b662a-fc32-4c82-8a03-e214fd94a816
+Clients Found: undefined
+Error: {"code":"42P17","details":null,"hint":null,"message":"infinite recursion detected in policy for relation \"profiles\""}
+First 5 Clients: undefined
+----------------------------------------
+[2026-01-04T18:48:59.206Z] User: cb9b662a-fc32-4c82-8a03-e214fd94a816
+Clients Found: undefined
+Error: {"code":"42P17","details":null,"hint":null,"message":"infinite recursion detected in policy for relation \"profiles\""}
+First 5 Clients: undefined
+----------------------------------------
+[2026-01-04T18:48:59.352Z] User: cb9b662a-fc32-4c82-8a03-e214fd94a816
+Clients Found: undefined
+Error: {"code":"42P17","details":null,"hint":null,"message":"infinite recursion detected in policy for relation \"profiles\""}
+First 5 Clients: undefined
+----------------------------------------
+[2026-01-04T18:49:45.342Z] User: cb9b662a-fc32-4c82-8a03-e214fd94a816
+Clients Found: undefined
+Error: {"code":"42P17","details":null,"hint":null,"message":"infinite recursion detected in policy for relation \"profiles\""}
+First 5 Clients: undefined
+----------------------------------------

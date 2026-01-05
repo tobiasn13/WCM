@@ -1,0 +1,193 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+enum Role {
+  VENDOR
+  ADMIN
+}
+
+enum EventCategory {
+  Wedding
+  Engagement
+  PreWedding
+  Corporate
+  Birthday
+  Other
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  role          Role           @default(VENDOR)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  
+  // Relations
+  vendorProfile VendorProfile?
+  clients       Client[]
+  packages      Package[]
+  quotations    Quotation[]
+}
+
+model VendorProfile {
+  id             String   @id @default(uuid())
+  userId         String   @unique
+  name           String?
+  logo           String?  @db.Text
+  bankName       String?
+  bankAccount    String?
+  accountHolder  String?
+  ownerName      String?
+  ownerAddress   String?  @db.Text
+  invoiceFormat  String?  @default("INV/{YYYY}/{ID}")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Client {
+  id           String        @id @default(uuid())
+  userId       String
+  name         String
+  phone        String?
+  date         DateTime
+  time         String?
+  location     String?
+  category     EventCategory @default(Wedding)
+  packagePrice Int           @default(0)
+  status       String        @default("Tentative")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  
+  // Relations
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payments     Payment[]
+  items        ClientItem[]
+  todos        ClientTodo[]
+  notes        ClientNote[]
+  costStructure CostStructure[]
+  
+  @@index([userId])
+  @@index([date])
+}
+
+model Payment {
+  id        String   @id @default(uuid())
+  clientId  String
+  amount    Int
+  note      String?
+  date      DateTime?
+  createdAt DateTime @default(now())
+  
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  
+  @@index([clientId])
+}
+
+model ClientItem {
+  id        String   @id @default(uuid())
+  clientId  String
+  name      String   @db.Text
+  price     Int      @default(0)
+  qty       Int      @default(1)
+  discount  Int      @default(0)
+  createdAt DateTime @default(now())
+  
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  
+  @@index([clientId])
+}
+
+model ClientTodo {
+  id        String   @id @default(uuid())
+  clientId  String
+  text      String
+  date      DateTime?
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now())
+  
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  
+  @@index([clientId])
+}
+
+model ClientNote {
+  id        String   @id @default(uuid())
+  clientId  String
+  title     String
+  content   String?  @db.Text
+  createdAt DateTime @default(now())
+  
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  
+  @@index([clientId])
+}
+
+model CostStructure {
+  id        String   @id @default(uuid())
+  clientId  String
+  name      String
+  fee       Int      @default(0)
+  createdAt DateTime @default(now())
+  
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  
+  @@index([clientId])
+}
+
+model Package {
+  id        String        @id @default(uuid())
+  userId    String
+  name      String
+  price     Int           @default(0)
+  desc      String?       @db.Text
+  category  EventCategory @default(Wedding)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([userId])
+}
+
+model Quotation {
+  id          String          @id @default(uuid())
+  userId      String
+  clientName  String
+  phone       String?
+  eventDate   DateTime?
+  eventTime   String?
+  location    String?
+  totalAmount Int             @default(0)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  
+  user  User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items QuotationItem[]
+  
+  @@index([userId])
+}
+
+model QuotationItem {
+  id          String   @id @default(uuid())
+  quotationId String
+  name        String   @db.Text
+  price       Int      @default(0)
+  qty         Int      @default(1)
+  discount    Int      @default(0)
+  createdAt   DateTime @default(now())
+  
+  quotation Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+  
+  @@index([quotationId])
+}

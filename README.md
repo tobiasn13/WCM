@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wedding Client Management (WCM)
+
+A comprehensive wedding client management system built with Next.js, Supabase, and shadcn/ui.
+
+## Features
+
+### Vendor Dashboard
+- 📊 **Dashboard** - Overview with revenue charts, upcoming schedules, and business insights
+- 👥 **Clients** - Manage wedding clients with payments, items/services, todos, and notes
+- 📋 **Quotations** - Create and manage price quotations
+- 🏷️ **Pricelist** - Manage your service packages
+- 📅 **Calendar** - View scheduled events
+- 📈 **Reports** - Financial reports (P&L)
+- ⚙️ **Profile** - Vendor profile settings
+
+### Admin Panel
+- 📊 **Dashboard** - System overview with stats
+- 👔 **Vendors** - Manage all vendor accounts
+- 👥 **All Clients** - View all clients across all vendors
+
+### Authentication
+- ✉️ Email/Password login and signup
+- 🔐 Google OAuth login
+- 🛡️ Protected routes with middleware
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Database**: Supabase (PostgreSQL)
+- **Authentication**: Supabase Auth
+- **UI Components**: shadcn/ui
+- **Styling**: Tailwind CSS
+- **Icons**: Lucide React
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+
+- Supabase account
+
+### 1. Clone and Install
+
+```bash
+cd wcm-app
+npm install
+```
+
+### 2. Set up Supabase
+
+1. Create a new project at [supabase.com](https://supabase.com)
+2. Copy your project URL and anon key
+3. Create `.env.local` file:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
+
+### 3. Set up Database
+
+1. Go to your Supabase Dashboard → SQL Editor
+2. Copy and run the contents of `supabase/schema.sql`
+3. This will create all tables, indexes, and RLS policies
+
+### 4. Set up Google OAuth (Optional)
+
+1. Go to [Google Cloud Console](https://console.cloud.google.com)
+2. Create OAuth 2.0 credentials
+3. Add authorized redirect URI: `https://YOUR_PROJECT.supabase.co/auth/v1/callback`
+4. Go to Supabase Dashboard → Authentication → Providers → Google
+5. Enable and add your Client ID and Secret
+
+### 5. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/
+│   ├── admin/          # Admin panel pages
+│   ├── dashboard/      # Vendor dashboard pages
+│   ├── login/          # Login page
+│   ├── signup/         # Signup page
+│   └── auth/callback/  # OAuth callback
+├── components/
+│   ├── ui/             # shadcn/ui components
+│   ├── sidebar.tsx     # Dashboard sidebar
+│   └── admin-sidebar.tsx
+└── lib/
+    ├── supabase/       # Supabase clients
+    ├── actions/        # Server actions
+    ├── types.ts        # TypeScript types
+    └── helpers.ts      # Utility functions
+```
 
-## Learn More
+## Making Yourself Admin
 
-To learn more about Next.js, take a look at the following resources:
+After signing up, run this SQL in Supabase SQL Editor:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```sql
+UPDATE profiles SET role = 'ADMIN' WHERE email = 'your@email.com';
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Then access `/admin` to view the admin panel.
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
